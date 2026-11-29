@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SuperYou Order Tracker</title>
+<style>
+:root{--bg:#f7f7f5;--card:#fff;--tx:#1a1a1a;--mu:#6b6b6b;--bd:#e4e4df;--ac:#0f7b5f;--bad:#c0392b;--warn:#b7791f}
+@media(prefers-color-scheme:dark){:root{--bg:#141414;--card:#1e1e1e;--tx:#eee;--mu:#9a9a9a;--bd:#333;--ac:#3ec9a0;--bad:#ff7b6b;--warn:#e6b450}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.5 system-ui,sans-serif;padding:16px;max-width:1100px;margin:auto}
+h1{font-size:20px;margin:0}h2{font-size:15px;margin:0 0 10px}.sub{color:var(--mu);font-size:12px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin:14px 0}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:14px;margin-bottom:12px;overflow-x:auto}
+.grid .card{margin:0}.k{font-size:11px;color:var(--mu);text-transform:uppercase;letter-spacing:.04em}.v{font-size:22px;font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--bd);white-space:nowrap}th{color:var(--mu);font-weight:500}td.n,th.n{text-align:right}
+.bad{color:var(--bad)}.warn{color:var(--warn)}.pill{padding:1px 8px;border-radius:99px;border:1px solid var(--bd);font-size:12px}
+.bar{height:8px;background:var(--bad);border-radius:4px;min-width:2px}.two{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+button{padding:8px 14px;border:0;border-radius:8px;background:#25a244;color:#fff;font:inherit;font-weight:600;cursor:pointer}input,select{padding:6px 8px;border:1px solid var(--bd);border-radius:6px;background:var(--card);color:var(--tx);font:inherit}
+.banner{background:var(--card);border:1px dashed var(--warn);color:var(--warn);padding:6px 10px;border-radius:8px;font-size:12px;margin-top:8px}
+</style></head><body>
+<div id="snap"><h1>SuperYou · Order Visibility &amp; Lost-Value</h1>
+<div class="sub" id="meta"></div>
+<div class="banner">Synthetic data — built as a prototype of the Mesa AI Lab problem statement, not real SuperYou figures.</div>
+<div class="grid" id="kpis"></div>
+<div class="card"><h2>Week level — raised vs accepted vs pending vs lost</h2><div id="weeks"></div></div></div>
+<p><button id="wa">Share summary + picture on WhatsApp</button> <span class="sub" id="wamsg"></span></p>
+<div class="two">
+ <div class="card"><h2>By channel</h2><div id="ch"></div></div>
+ <div class="card"><h2>By SuperYou warehouse</h2><div id="wh"></div></div>
+</div>
+<div class="card"><h2>⚠ Order level — at-risk open POs (before appointment)</h2><div id="risk"></div></div>
+<div class="two">
+ <div class="card"><h2>Cause level — lost ₹ by reason (AI-tagged)</h2><div id="reasons"></div></div>
+ <div class="card"><h2>Lost ₹ by owner</h2><div id="owners"></div><p class="sub" id="acc"></p></div>
+</div>
+<div class="card"><h2>All purchase orders</h2>
+ <p><input id="q" placeholder="Search PO / channel / remark"> <select id="st"><option value="">All stages</option></select></p>
+ <div id="all"></div></div>
+<style>#static-summary{display:none}</style><!--static-summary--><section id="static-summary"><h2>Summary (synthetic data, as of 2026-11-27)</h2><p>Total raised ₹5,72,62,900; accepted ₹4,07,74,400; pending ₹1,06,42,000; lost ₹58,46,500. 16 open purchase orders are flagged at risk. AI loss-tag accuracy: 93% (55/59).</p><h3>By week</h3><ul><li>W1: raised ₹1,63,93,100, accepted ₹1,46,38,308, pending ₹0, lost ₹17,54,792</li><li>W2: raised ₹2,07,42,300, accepted ₹1,79,41,889, pending ₹0, lost ₹28,00,411</li><li>W3: raised ₹1,01,54,000, accepted ₹76,33,061, pending ₹14,93,900, lost ₹10,27,039</li><li>W4: raised ₹99,73,500, accepted ₹5,61,142, pending ₹91,48,100, lost ₹2,64,258</li></ul><h3>By channel</h3><ul><li>Amazon: raised ₹1,29,19,400, accepted ₹1,02,22,262, pending ₹11,65,600, lost ₹15,31,538</li><li>BigBasket: raised ₹1,29,05,700, accepted ₹93,76,380, pending ₹25,69,400, lost ₹9,59,920</li><li>Blinkit: raised ₹1,20,33,500, accepted ₹68,85,915, pending ₹37,10,200, lost ₹14,37,385</li><li>Instamart: raised ₹98,83,100, accepted ₹85,26,700, pending ₹1,47,000, lost ₹12,09,400</li><li>Zepto: raised ₹95,21,200, accepted ₹57,63,143, pending ₹30,49,800, lost ₹7,08,257</li></ul><h3>By warehouse</h3><ul><li>Bangalore: raised ₹1,79,10,800, accepted ₹1,35,47,288, pending ₹26,53,200, lost ₹17,10,312</li><li>Bhiwandi: raised ₹1,19,34,100, accepted ₹87,67,509, pending ₹18,72,100, lost ₹12,94,491</li><li>Gurgaon: raised ₹1,34,49,000, accepted ₹89,35,720, pending ₹30,28,400, lost ₹14,84,880</li><li>Hyderabad: raised ₹1,39,69,000, accepted ₹95,23,883, pending ₹30,88,300, lost ₹13,56,817</li></ul><h3>Lost value by reason</h3><ul><li>buyer refusal (owner: Buyer): ₹15,01,589</li><li>short supply (owner: Supply): ₹14,02,325</li><li>transit damage (owner: Logistics): ₹9,89,025</li><li>missed slot (owner: Logistics): ₹9,53,860</li><li>short shelf life (owner: Quality): ₹5,51,430</li><li>price mismatch (owner: Sales/Finance): ₹4,48,271</li></ul></section><!--/static-summary-->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script>
+const inr=n=>"₹"+Math.round(n).toLocaleString("en-IN"),pc=(a,b)=>b?(a/b*100).toFixed(1)+"%":"–";
+const T=(h,rows)=>`<table><tr>${h.map(x=>`<th class="${x[1]||""}">${x[0]}</th>`).join("")}</tr>${rows.join("")}</table>`;
+fetch("data.json").then(r=>r.json()).then(d=>{
+ const s=d.weeks.reduce((a,w)=>({r:a.r+w.raised,a:a.a+w.accepted,p:a.p+w.pending,l:a.l+w.lost}),{r:0,a:0,p:0,l:0});
+ meta.textContent=`As of ${d.asof} · ${d.pos.length} POs · tagger: ${d.taggerMethod}`;
+ kpis.innerHTML=[["Raised",inr(s.r)],["Accepted",inr(s.a)],["Pending",inr(s.p)],["Lost",`<span class="bad">${inr(s.l)}</span>`],["Loss % of settled",pc(s.l,s.a+s.l)],["At-risk POs",`<span class="warn">${d.atRisk}</span>`]].map(x=>`<div class="card"><div class="k">${x[0]}</div><div class="v">${x[1]}</div></div>`).join("");
+ const agg=(arr,l)=>T([[l],["Raised","n"],["Accepted","n"],["Pending","n"],["Lost","n"],["Loss %","n"]],arr.map(w=>`<tr><td>${w.key}</td><td class="n">${inr(w.raised)}</td><td class="n">${inr(w.accepted)}</td><td class="n">${inr(w.pending)}</td><td class="n bad">${inr(w.lost)}</td><td class="n">${pc(w.lost,w.accepted+w.lost)}</td></tr>`));
+ weeks.innerHTML=agg(d.weeks,"Week");ch.innerHTML=agg(d.channels,"Channel");wh.innerHTML=agg(d.warehouses,"Warehouse");
+ const open=d.pos.filter(p=>p.risk&&p.risk.length).sort((a,b)=>(a.appointment||"9")>(b.appointment||"9")?1:-1);
+ risk.innerHTML=T([["PO"],["Channel"],["Stage"],["Appointment"],["Value","n"],["Why at risk"]],open.map(p=>`<tr><td>${p.id}</td><td>${p.channel}</td><td><span class="pill">${p.stage}</span></td><td>${p.appointment||"—"}</td><td class="n">${inr(p.ordered)}</td><td class="warn">${p.risk.join("; ")}</td></tr>`));
+ const bars=(o,tot)=>T([["",""],["₹ lost","n"],["Share","n"],[""]],Object.entries(o).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<tr><td>${k.replaceAll("_"," ")}${d.reasons[k]?` <span class="sub">(${d.reasons[k]})</span>`:""}</td><td class="n">${inr(v)}</td><td class="n">${pc(v,tot)}</td><td style="width:90px"><div class="bar" style="width:${v/tot*100}%"></div></td></tr>`));
+ const tl=Object.values(d.byReason).reduce((a,b)=>a+b,0);
+ reasons.innerHTML=bars(d.byReason,tl);owners.innerHTML=bars(d.byOwner,tl);
+ acc.textContent=`Tag accuracy vs ground-truth sample: ${d.accuracy.correct}/${d.accuracy.total} (${d.accuracy.pct}%). In production SuperYou reviews a sample instead.`;
+ [...new Set(d.pos.map(p=>p.stage))].forEach(x=>st.innerHTML+=`<option>${x}</option>`);
+ const draw=()=>{const t=q.value.toLowerCase();all.innerHTML=T([["PO"],["Week"],["Channel"],["Stage"],["Ordered","n"],["Accepted","n"],["Reason (AI)"],["Remark"]],d.pos.filter(p=>(!st.value||p.stage===st.value)&&(p.id+p.channel+p.remark).toLowerCase().includes(t)).slice(0,80).map(p=>`<tr><td>${p.id}</td><td>${p.week}</td><td>${p.channel}</td><td>${p.stage}</td><td class="n">${inr(p.ordered)}</td><td class="n">${p.stage==="GRN done"?inr(p.accepted):"—"}</td><td>${p.tag_reason?p.tag_reason.replaceAll("_"," ")+" · "+p.tag_owner:""}</td><td class="sub">${p.remark||""}</td></tr>`))};
+
+ wa.onclick=async()=>{
+  const top=Object.entries(d.byReason).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([k,v])=>`• ${k.replaceAll("_"," ")} (${d.reasons[k]}): ${inr(v)}`).join(" | ");
+  const text=`*SuperYou order summary* (${d.asof}, synthetic data)
+Raised ${inr(s.r)} | Accepted ${inr(s.a)} | Pending ${inr(s.p)} | Lost ${inr(s.l)} (${pc(s.l,s.a+s.l)})
+
+Top loss reasons:
+${top}
+
+${d.atRisk} open POs at risk.
+${location.href}`;
+  wamsg.textContent="Preparing picture...";
+  try{
+   const c=await html2canvas(snap,{scale:1.5,backgroundColor:getComputedStyle(document.body).backgroundColor});
+   const blob=await new Promise(r=>c.toBlob(r,"image/png"));
+   const file=new File([blob],"superyou-summary.png",{type:"image/png"});
+   if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],text});wamsg.textContent="";return}catch(e){if(e.name==="AbortError"){wamsg.textContent="";return}}}
+   const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=file.name;a.click();
+   window.open("https://wa.me/?text="+encodeURIComponent(text),"_blank");
+   wamsg.textContent="Picture downloaded - attach it in the WhatsApp chat that just opened.";
+  }catch(e){window.open("https://wa.me/?text="+encodeURIComponent(text),"_blank");wamsg.textContent="Couldn't make the picture; shared text only."}
+ };
+ q.oninput=st.onchange=draw;draw();
+});
+</script></body></html>
