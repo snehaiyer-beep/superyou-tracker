@@ -9,60 +9,124 @@ h1{font-size:20px;margin:0}h2{font-size:15px;margin:0 0 10px}.sub{color:var(--mu
 .grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin:14px 0}
 .card{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:14px;margin-bottom:12px;overflow-x:auto}
 .grid .card{margin:0}.k{font-size:11px;color:var(--mu);text-transform:uppercase;letter-spacing:.04em}.v{font-size:22px;font-weight:600}
-table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--bd);white-space:nowrap}th{color:var(--mu);font-weight:500}td.n,th.n{text-align:right}
-.bad{color:var(--bad)}.warn{color:var(--warn)}.pill{padding:1px 8px;border-radius:99px;border:1px solid var(--bd);font-size:12px}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--bd);white-space:nowrap;vertical-align:top}th{color:var(--mu);font-weight:500}td.n,th.n{text-align:right}td.w{white-space:normal;min-width:180px}
+.bad{color:var(--bad)}.warn{color:var(--warn)}.ok{color:var(--ac)}.pill{padding:1px 8px;border-radius:99px;border:1px solid var(--bd);font-size:12px}
 .bar{height:8px;background:var(--bad);border-radius:4px;min-width:2px}.two{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
-button{padding:8px 14px;border:0;border-radius:8px;background:#25a244;color:#fff;font:inherit;font-weight:600;cursor:pointer}input,select{padding:6px 8px;border:1px solid var(--bd);border-radius:6px;background:var(--card);color:var(--tx);font:inherit}
+input,select{padding:6px 8px;border:1px solid var(--bd);border-radius:6px;background:var(--card);color:var(--tx);font:inherit}
+button{padding:8px 14px;border:0;border-radius:8px;background:#25a244;color:#fff;font:inherit;font-weight:600;cursor:pointer}
 .banner{background:var(--card);border:1px dashed var(--warn);color:var(--warn);padding:6px 10px;border-radius:8px;font-size:12px;margin-top:8px}
-</style></head><body>
+.rec{font-size:12px;color:var(--mu);margin:0 0 12px}
+.pl{display:inline-flex;gap:3px;align-items:center}.pl i{width:11px;height:11px;border-radius:50%;background:var(--bd);display:inline-block}
+.pl i.done{background:var(--ac)}.pl i.stuck{background:var(--warn);box-shadow:0 0 0 2px var(--card),0 0 0 3px var(--warn)}.pl i.miss{background:var(--card);border:2px solid var(--bad)}
+.segs{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(135px,1fr))}
+button.seg{border:1px solid var(--bd);border-radius:8px;padding:8px 10px;cursor:pointer;background:var(--card);color:var(--tx);text-align:left;font:inherit;font-weight:400}
+button.seg.hot{border-color:var(--warn);box-shadow:inset 0 0 0 1px var(--warn)}.seg .t{font-size:11px;color:var(--mu)}.seg .c{font-size:20px;font-weight:600}
+details.card summary{cursor:pointer;font-weight:600;font-size:15px}details.card[open] summary{margin-bottom:10px}
+details p,details li{font-size:13px;margin:4px 0}code{background:var(--bg);padding:1px 5px;border-radius:4px;font-size:12px}
+.chips span{display:inline-block;margin:0 6px 6px 0}
+</style>
+<style>#static-summary{display:none}</style>
+<!--static-summary--><section id="static-summary"><h2>Summary (synthetic data, as of 2026-11-27)</h2><p>Total raised ₹5,72,62,900; accepted ₹4,07,74,400; pending ₹1,06,42,000; lost ₹58,46,500 (reason buckets and owner buckets each sum to exactly ₹58,46,500). 16 open purchase orders are flagged at risk. AI loss-tag accuracy: 93% (55/59).</p><h3>Open POs by current handoff</h3><p>Manufacturer Dispatch: 5 open POs; SuperYou WH Inward: 5 open POs; Dispatch to Buyer: 3 open POs; In-Transit: 10 open POs; Buyer Appointment: 2 open POs</p><h3>By week</h3><ul><li>W1: raised ₹1,63,93,100, accepted ₹1,46,38,308, pending ₹0, lost ₹17,54,792</li><li>W2: raised ₹2,07,42,300, accepted ₹1,79,41,889, pending ₹0, lost ₹28,00,411</li><li>W3: raised ₹1,01,54,000, accepted ₹76,33,061, pending ₹14,93,900, lost ₹10,27,039</li><li>W4: raised ₹99,73,500, accepted ₹5,61,142, pending ₹91,48,100, lost ₹2,64,258</li></ul><h3>By channel</h3><ul><li>Amazon: raised ₹1,29,19,400, accepted ₹1,02,22,262, pending ₹11,65,600, lost ₹15,31,538</li><li>BigBasket: raised ₹1,29,05,700, accepted ₹93,76,380, pending ₹25,69,400, lost ₹9,59,920</li><li>Blinkit: raised ₹1,20,33,500, accepted ₹68,85,915, pending ₹37,10,200, lost ₹14,37,385</li><li>Instamart: raised ₹98,83,100, accepted ₹85,26,700, pending ₹1,47,000, lost ₹12,09,400</li><li>Zepto: raised ₹95,21,200, accepted ₹57,63,143, pending ₹30,49,800, lost ₹7,08,257</li></ul><h3>By warehouse</h3><ul><li>Bangalore: raised ₹1,79,10,800, accepted ₹1,35,47,288, pending ₹26,53,200, lost ₹17,10,312</li><li>Bhiwandi: raised ₹1,19,34,100, accepted ₹87,67,509, pending ₹18,72,100, lost ₹12,94,491</li><li>Gurgaon: raised ₹1,34,49,000, accepted ₹89,35,720, pending ₹30,28,400, lost ₹14,84,880</li><li>Hyderabad: raised ₹1,39,69,000, accepted ₹95,23,883, pending ₹30,88,300, lost ₹13,56,817</li></ul><h3>Lost value by reason</h3><ul><li>buyer refusal (owner: Buyer): ₹15,01,589</li><li>short supply (owner: Supply): ₹14,02,325</li><li>transit damage (owner: Logistics): ₹9,89,025</li><li>missed slot (owner: Logistics): ₹9,53,860</li><li>short shelf life (owner: Quality): ₹5,51,430</li><li>price mismatch (owner: Sales/Finance): ₹4,48,271</li></ul><h3>At-risk POs</h3><ul><li>PO-4106 Instamart, 2d to slot: SLA lead-time breach -> Expedite dispatch</li><li>PO-4111 Blinkit, 1d to slot: SLA lead-time breach -> Expedite dispatch</li><li>PO-4126 Blinkit, 0d to slot: SLA lead-time breach -> Call carrier and rebook slot with buyer</li><li>PO-4132 Blinkit, no slot: Appointment slot unconfirmed -> Escalate buyer slot</li><li>PO-4136 Zepto, 2d to slot: SLA lead-time breach -> Expedite dispatch</li><li>PO-4145 Zepto, 2d to slot: SLA lead-time breach -> Expedite dispatch</li><li>PO-4147 Zepto, 1d to slot: SLA lead-time breach -> Expedite dispatch</li><li>PO-4158 Zepto, 1d to slot: SLA lead-time breach -> Expedite dispatch</li><li>PO-4164 Blinkit, 4d to slot: WH stock allocation short -> Reallocate from Hyderabad WH</li><li>PO-4181 Zepto, 3d to slot: WH stock allocation short -> Reallocate from Bangalore WH</li><li>PO-4199 Blinkit, 4d to slot: WH stock allocation short -> Split-ship balance / top up from factory batch</li><li>PO-4202 Amazon, 2d to slot: SLA lead-time breach -> Expedite dispatch</li><li>PO-4220 Blinkit, 0d to slot: SLA lead-time breach -> Call carrier and rebook slot with buyer</li><li>PO-4232 BigBasket, 0d to slot: SLA lead-time breach -> Expedite dispatch</li><li>PO-4233 BigBasket, no slot: Appointment slot unconfirmed -> Escalate buyer slot</li><li>PO-4239 BigBasket, 0d to slot: SLA lead-time breach -> Call carrier and rebook slot with buyer</li></ul></section><!--/static-summary-->
+</head><body>
 <div id="snap"><h1>SuperYou · Order Visibility &amp; Lost-Value</h1>
 <div class="sub" id="meta"></div>
 <div class="banner">Synthetic data — built as a prototype of the Mesa AI Lab problem statement, not real SuperYou figures.</div>
 <div class="grid" id="kpis"></div>
 <div class="card"><h2>Week level — raised vs accepted vs pending vs lost</h2><div id="weeks"></div></div></div>
 <p><button id="wa">Share summary + picture on WhatsApp</button> <span class="sub" id="wamsg"></span></p>
+<p class="rec" id="rec"></p>
+
+<div class="card"><h2>Handoff pipeline — where open POs are stuck</h2>
+ <div class="segs" id="segs"></div>
+ <p class="sub" id="segnote"></p></div>
+
 <div class="two">
  <div class="card"><h2>By channel</h2><div id="ch"></div></div>
  <div class="card"><h2>By SuperYou warehouse</h2><div id="wh"></div></div>
 </div>
-<div class="card"><h2>⚠ Order level — at-risk open POs (before appointment)</h2><div id="risk"></div></div>
+
+<div class="card"><h2>⚠ Order level — at-risk open POs: trigger and next action</h2><div id="risk"></div></div>
+
 <div class="two">
  <div class="card"><h2>Cause level — lost ₹ by reason (AI-tagged)</h2><div id="reasons"></div></div>
  <div class="card"><h2>Lost ₹ by owner</h2><div id="owners"></div><p class="sub" id="acc"></p></div>
 </div>
+
+<details class="card" id="audit"><summary>AI tag audit — sample review</summary>
+ <p class="sub" id="auditsum"></p><div class="chips" id="auditchips"></div>
+ <p><select id="af"><option value="all">All reviewed losses</option><option value="bad">Misclassified only</option></select></p>
+ <div id="audittbl"></div></details>
+
 <div class="card"><h2>All purchase orders</h2>
- <p><input id="q" placeholder="Search PO / channel / remark"> <select id="st"><option value="">All stages</option></select></p>
+ <p><input id="q" placeholder="Search PO / channel / remark"> <select id="st"><option value="">All stages</option></select> <select id="stg"><option value="">Any handoff</option></select></p>
  <div id="all"></div></div>
-<style>#static-summary{display:none}</style><!--static-summary--><section id="static-summary"><h2>Summary (synthetic data, as of 2026-11-27)</h2><p>Total raised ₹5,72,62,900; accepted ₹4,07,74,400; pending ₹1,06,42,000; lost ₹58,46,500. 16 open purchase orders are flagged at risk. AI loss-tag accuracy: 93% (55/59).</p><h3>By week</h3><ul><li>W1: raised ₹1,63,93,100, accepted ₹1,46,38,308, pending ₹0, lost ₹17,54,792</li><li>W2: raised ₹2,07,42,300, accepted ₹1,79,41,889, pending ₹0, lost ₹28,00,411</li><li>W3: raised ₹1,01,54,000, accepted ₹76,33,061, pending ₹14,93,900, lost ₹10,27,039</li><li>W4: raised ₹99,73,500, accepted ₹5,61,142, pending ₹91,48,100, lost ₹2,64,258</li></ul><h3>By channel</h3><ul><li>Amazon: raised ₹1,29,19,400, accepted ₹1,02,22,262, pending ₹11,65,600, lost ₹15,31,538</li><li>BigBasket: raised ₹1,29,05,700, accepted ₹93,76,380, pending ₹25,69,400, lost ₹9,59,920</li><li>Blinkit: raised ₹1,20,33,500, accepted ₹68,85,915, pending ₹37,10,200, lost ₹14,37,385</li><li>Instamart: raised ₹98,83,100, accepted ₹85,26,700, pending ₹1,47,000, lost ₹12,09,400</li><li>Zepto: raised ₹95,21,200, accepted ₹57,63,143, pending ₹30,49,800, lost ₹7,08,257</li></ul><h3>By warehouse</h3><ul><li>Bangalore: raised ₹1,79,10,800, accepted ₹1,35,47,288, pending ₹26,53,200, lost ₹17,10,312</li><li>Bhiwandi: raised ₹1,19,34,100, accepted ₹87,67,509, pending ₹18,72,100, lost ₹12,94,491</li><li>Gurgaon: raised ₹1,34,49,000, accepted ₹89,35,720, pending ₹30,28,400, lost ₹14,84,880</li><li>Hyderabad: raised ₹1,39,69,000, accepted ₹95,23,883, pending ₹30,88,300, lost ₹13,56,817</li></ul><h3>Lost value by reason</h3><ul><li>buyer refusal (owner: Buyer): ₹15,01,589</li><li>short supply (owner: Supply): ₹14,02,325</li><li>transit damage (owner: Logistics): ₹9,89,025</li><li>missed slot (owner: Logistics): ₹9,53,860</li><li>short shelf life (owner: Quality): ₹5,51,430</li><li>price mismatch (owner: Sales/Finance): ₹4,48,271</li></ul></section><!--/static-summary-->
+
+<details class="card"><summary>Data &amp; warehouse join notes</summary>
+ <p><b>Join key.</b> Excel PO rows (<code>po_number</code>, <code>sku_id</code>, ordered qty/value, delivery date) are left-joined to the read-only warehouse system (dispatch and inward scans) and buyer GRN records on <code>po_number + sku_id</code>, then rolled up to PO level. Lines with no match are shown as a <i>missing scan</i>, never dropped. This prototype uses synthetic PO-level rows; the join describes the production design.</p>
+ <p><b>Pending vs Lost.</b> <i>Pending</i> = no GRN yet and appointment date on or after the as-of date. <i>Lost</i> = appointment date before the as-of date and ordered − accepted &gt; 0. Before go-live, confirm with SuperYou whether to add a GRN-posting grace period (for example 2 days) before an overdue PO moves from Pending to Lost.</p>
+ <p><b>Blank remarks.</b> Fallback tagging runs in order: (1) GRN date after appointment date → Logistics / missed slot; (2) dispatched qty below ordered → Supply / short supply; (3) otherwise Unassigned / unclassified, sent for human review. <span id="fbnote"></span></p>
+ <p><b>Reconciliation.</b> All values are whole rupees. Lost = Σ(ordered − accepted) on delivered POs; reason buckets and owner buckets each partition that total. The build fails, and this page flags a Δ, if either bucket set differs by even ₹1.</p>
+</details>
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script>
 const inr=n=>"₹"+Math.round(n).toLocaleString("en-IN"),pc=(a,b)=>b?(a/b*100).toFixed(1)+"%":"–";
 const T=(h,rows)=>`<table><tr>${h.map(x=>`<th class="${x[1]||""}">${x[0]}</th>`).join("")}</tr>${rows.join("")}</table>`;
+const nm=k=>k.replaceAll("_"," ");
 fetch("data.json").then(r=>r.json()).then(d=>{
+ const ST=d.stages,P=d.pos;
  const s=d.weeks.reduce((a,w)=>({r:a.r+w.raised,a:a.a+w.accepted,p:a.p+w.pending,l:a.l+w.lost}),{r:0,a:0,p:0,l:0});
- meta.textContent=`As of ${d.asof} · ${d.pos.length} POs · tagger: ${d.taggerMethod}`;
+ const sumo=o=>Object.values(o).reduce((a,b)=>a+b,0);
+ meta.textContent=`As of ${d.asof} · ${P.length} POs · tagger: ${d.taggerMethod}`;
  kpis.innerHTML=[["Raised",inr(s.r)],["Accepted",inr(s.a)],["Pending",inr(s.p)],["Lost",`<span class="bad">${inr(s.l)}</span>`],["Loss % of settled",pc(s.l,s.a+s.l)],["At-risk POs",`<span class="warn">${d.atRisk}</span>`]].map(x=>`<div class="card"><div class="k">${x[0]}</div><div class="v">${x[1]}</div></div>`).join("");
+
+ // exact reconciliation (whole rupees)
+ const lr=sumo(d.byReason),lo=sumo(d.byOwner),dl=x=>x===s.l?`<span class="ok">✓ ${inr(x)}</span>`:`<span class="bad">Δ ${inr(x-s.l)}</span>`;
+ const eq=s.r===s.a+s.p+s.l;
+ rec.innerHTML=`Reconciliation · Raised ${inr(s.r)} = Accepted + Pending + Lost ${eq?'<span class="ok">✓</span>':'<span class="bad">✗</span>'} · Lost ${inr(s.l)} = Σ reasons ${dl(lr)} = Σ owners ${dl(lo)}`;
+
  const agg=(arr,l)=>T([[l],["Raised","n"],["Accepted","n"],["Pending","n"],["Lost","n"],["Loss %","n"]],arr.map(w=>`<tr><td>${w.key}</td><td class="n">${inr(w.raised)}</td><td class="n">${inr(w.accepted)}</td><td class="n">${inr(w.pending)}</td><td class="n bad">${inr(w.lost)}</td><td class="n">${pc(w.lost,w.accepted+w.lost)}</td></tr>`));
  weeks.innerHTML=agg(d.weeks,"Week");ch.innerHTML=agg(d.channels,"Channel");wh.innerHTML=agg(d.warehouses,"Warehouse");
- const open=d.pos.filter(p=>p.risk&&p.risk.length).sort((a,b)=>(a.appointment||"9")>(b.appointment||"9")?1:-1);
- risk.innerHTML=T([["PO"],["Channel"],["Stage"],["Appointment"],["Value","n"],["Why at risk"]],open.map(p=>`<tr><td>${p.id}</td><td>${p.channel}</td><td><span class="pill">${p.stage}</span></td><td>${p.appointment||"—"}</td><td class="n">${inr(p.ordered)}</td><td class="warn">${p.risk.join("; ")}</td></tr>`));
- const bars=(o,tot)=>T([["",""],["₹ lost","n"],["Share","n"],[""]],Object.entries(o).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<tr><td>${k.replaceAll("_"," ")}${d.reasons[k]?` <span class="sub">(${d.reasons[k]})</span>`:""}</td><td class="n">${inr(v)}</td><td class="n">${pc(v,tot)}</td><td style="width:90px"><div class="bar" style="width:${v/tot*100}%"></div></td></tr>`));
- const tl=Object.values(d.byReason).reduce((a,b)=>a+b,0);
- reasons.innerHTML=bars(d.byReason,tl);owners.innerHTML=bars(d.byOwner,tl);
+
+ // handoff pipeline
+ const at=p=>p.done-1;
+ const pipe=p=>`<span class="pl">`+ST.map((n,k)=>{const sc=p.scans[k];const c=k<p.done?(sc?"done":"miss"):(k===p.done?"stuck":"");const tip=n+(sc?" · "+sc:c==="miss"?" · NO SCAN":c==="stuck"?" · awaiting":"");return `<i class="${c}" title="${tip}"></i>`}).join("")+`</span>`;
+ const open=P.filter(p=>p.done<6);
+ const seg=ST.map((n,k)=>{const ps=P.filter(p=>at(p)===k);return{n,k,c:ps.length,v:ps.reduce((a,p)=>a+(k<5?p.ordered:p.accepted),0)}});
+ const hot=seg.slice(0,5).reduce((m,x)=>x.v>m.v?x:m,seg[0]);
+ segs.innerHTML=seg.map(x=>`<button class="seg${x.k===hot.k?" hot":""}" data-k="${x.k}"><div class="t">${x.k+1}. ${x.n}</div><div class="c">${x.c}</div><div class="t">${x.k<5?"open · "+inr(x.v)+" pending":"closed · "+inr(x.v)+" accepted"}</div>${x.k===hot.k?'<div class="t warn">⚠ bottleneck</div>':""}</button>`).join("");
+ const ms=P.filter(p=>p.missing.length),mso=open.filter(p=>p.missing.length),nn=open.filter(p=>!p.note);
+ segnote.innerHTML=`Counts show the last handoff each PO completed. Most open value is waiting at <b>${hot.n}</b>. <span class="${ms.length?"bad":""}">${ms.length} POs (${mso.length} open) have a missing handoff scan</span> · <span class="${nn.length?"warn":""}">${nn.length} open POs have no status remark</span>. Click a stage to filter the PO list below.`;
+
+ // at-risk triage
+ const risky=P.filter(p=>p.risk&&p.risk.length).sort((a,b)=>(a.days===null?-1:a.days)-(b.days===null?-1:b.days));
+ const dtxt=p=>p.days===null?'<span class="bad">No slot</span>':p.days<=0?'<span class="bad">Today / overdue</span>':p.days<=2?`<span class="warn">${p.days}d</span>`:p.days+"d";
+ risk.innerHTML=T([["PO"],["Channel"],["Value","n"],["Handoff"],["Days to slot"],["Risk trigger"],["Recommended action"],["Data gaps"]],risky.map(p=>`<tr><td>${p.id}</td><td>${p.channel}</td><td class="n">${inr(p.ordered)}</td><td>${pipe(p)}<br><span class="sub">at ${ST[at(p)]}</span></td><td>${dtxt(p)}</td><td class="w warn">${p.triage.map(t=>t.trigger+'<br><span class="sub">'+t.detail+'</span>').join("<br>")}</td><td class="w">${p.triage.map(t=>t.action).join("<br>")}</td><td class="w sub">${[...p.missing.map(k=>"No scan: "+ST[k]),p.note?"":"No status remark"].join("<br>")||"—"}</td></tr>`));
+
+ // cause level
+ const bars=(o,tot)=>T([["",""],["₹ lost","n"],["Share","n"],[""]],Object.entries(o).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<tr><td>${nm(k)}${d.reasons[k]?` <span class="sub">(${d.reasons[k]})</span>`:""}</td><td class="n">${inr(v)}</td><td class="n">${pc(v,tot)}</td><td style="width:90px"><div class="bar" style="width:${v/tot*100}%"></div></td></tr>`));
+ reasons.innerHTML=bars(d.byReason,lr)+`<p class="sub">Σ ${inr(lr)}</p>`;owners.innerHTML=bars(d.byOwner,lo)+`<p class="sub">Σ ${inr(lo)}</p>`;
  acc.textContent=`Tag accuracy vs ground-truth sample: ${d.accuracy.correct}/${d.accuracy.total} (${d.accuracy.pct}%). In production SuperYou reviews a sample instead.`;
- [...new Set(d.pos.map(p=>p.stage))].forEach(x=>st.innerHTML+=`<option>${x}</option>`);
- const draw=()=>{const t=q.value.toLowerCase();all.innerHTML=T([["PO"],["Week"],["Channel"],["Stage"],["Ordered","n"],["Accepted","n"],["Reason (AI)"],["Remark"]],d.pos.filter(p=>(!st.value||p.stage===st.value)&&(p.id+p.channel+p.remark).toLowerCase().includes(t)).slice(0,80).map(p=>`<tr><td>${p.id}</td><td>${p.week}</td><td>${p.channel}</td><td>${p.stage}</td><td class="n">${inr(p.ordered)}</td><td class="n">${p.stage==="GRN done"?inr(p.accepted):"—"}</td><td>${p.tag_reason?p.tag_reason.replaceAll("_"," ")+" · "+p.tag_owner:""}</td><td class="sub">${p.remark||""}</td></tr>`))};
+ fbnote.textContent=`In this sample ${d.accuracy.fallbackUsed} of ${d.accuracy.total} lossy POs needed the fallback.`;
+
+ // tag audit
+ const rev=P.filter(p=>p.tag_reason),badp=rev.filter(p=>p.tag_reason!==p.true_reason);
+ auditsum.textContent=`${rev.length} lossy POs reviewed · ${rev.length-badp.length} match ground truth · ${badp.length} misclassified (${inr(badp.reduce((a,p)=>a+p.loss,0))} of lost value tagged to the wrong reason).`;
+ const rs=[...new Set(rev.map(p=>p.true_reason))];
+ auditchips.innerHTML=rs.map(r=>{const a=rev.filter(p=>p.true_reason===r),g=a.filter(p=>p.tag_reason===r).length;return `<span class="pill">${nm(r)}: ${g}/${a.length}</span>`}).join("");
+ const drawA=()=>{const l=af.value==="bad"?badp:rev;audittbl.innerHTML=T([["PO"],["Delivery remark"],["AI tag (owner · reason)"],["Ground truth"],["Result"],["Lost ₹","n"]],l.map(p=>{const g=p.tag_reason===p.true_reason;return `<tr><td>${p.id}</td><td class="w">${p.remark||'<span class="sub">(blank — '+p.tag_method+')</span>'}</td><td>${p.tag_owner} · ${nm(p.tag_reason)}</td><td>${p.true_owner} · ${nm(p.true_reason)}</td><td class="${g?"ok":"bad"}">${g?"✓ match":"✗ wrong"}</td><td class="n">${inr(p.loss)}</td></tr>`}))};
+ af.onchange=drawA;drawA();
+
+ // all POs
+ [...new Set(P.map(p=>p.stage))].forEach(x=>st.innerHTML+=`<option>${x}</option>`);
+ ST.forEach((n,k)=>stg.innerHTML+=`<option value="${k}">${k+1}. ${n}</option>`);
+ const draw=()=>{const t=q.value.toLowerCase();all.innerHTML=T([["PO"],["Week"],["Channel"],["Stage"],["Handoffs"],["Ordered","n"],["Accepted","n"],["Reason (AI)"],["Remark"]],P.filter(p=>(!st.value||p.stage===st.value)&&(stg.value===""||at(p)===+stg.value)&&(p.id+p.channel+p.remark).toLowerCase().includes(t)).slice(0,80).map(p=>`<tr><td>${p.id}</td><td>${p.week}</td><td>${p.channel}</td><td>${p.stage}</td><td>${pipe(p)}${p.missing.length?' <span class="bad" title="missing handoff scan">!</span>':""}</td><td class="n">${inr(p.ordered)}</td><td class="n">${p.stage==="GRN done"?inr(p.accepted):"—"}</td><td>${p.tag_reason?nm(p.tag_reason)+" · "+p.tag_owner:""}</td><td class="sub">${p.remark||""}</td></tr>`))};
+ q.oninput=st.onchange=stg.onchange=draw;draw();
+ segs.onclick=e=>{const b=e.target.closest(".seg");if(!b)return;stg.value=b.dataset.k;draw();all.scrollIntoView({behavior:"smooth"})};
 
  wa.onclick=async()=>{
-  const top=Object.entries(d.byReason).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([k,v])=>`• ${k.replaceAll("_"," ")} (${d.reasons[k]}): ${inr(v)}`).join(" | ");
-  const text=`*SuperYou order summary* (${d.asof}, synthetic data)
-Raised ${inr(s.r)} | Accepted ${inr(s.a)} | Pending ${inr(s.p)} | Lost ${inr(s.l)} (${pc(s.l,s.a+s.l)})
-
-Top loss reasons:
-${top}
-
-${d.atRisk} open POs at risk.
-${location.href}`;
+  const top=Object.entries(d.byReason).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([k,v])=>"• "+nm(k)+" ("+d.reasons[k]+"): "+inr(v)).join("\n");
+  const text="*SuperYou order summary* ("+d.asof+", synthetic data)\nRaised "+inr(s.r)+" | Accepted "+inr(s.a)+" | Pending "+inr(s.p)+" | Lost "+inr(s.l)+" ("+pc(s.l,s.a+s.l)+")\n\nTop loss reasons:\n"+top+"\n\n"+d.atRisk+" open POs at risk. Bottleneck: "+hot.n+" ("+hot.c+" POs).\n"+location.href;
   wamsg.textContent="Preparing picture...";
   try{
    const c=await html2canvas(snap,{scale:1.5,backgroundColor:getComputedStyle(document.body).backgroundColor});
@@ -74,6 +138,5 @@ ${location.href}`;
    wamsg.textContent="Picture downloaded - attach it in the WhatsApp chat that just opened.";
   }catch(e){window.open("https://wa.me/?text="+encodeURIComponent(text),"_blank");wamsg.textContent="Couldn't make the picture; shared text only."}
  };
- q.oninput=st.onchange=draw;draw();
 });
 </script></body></html>
